@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StockLinkORM.SettingsPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F5EFE2">
+
+    <Grid>
+        <Image Source="fondo_libreta.png"
+               Aspect="AspectFill"
+               Opacity="0.94" />
+
+        <VerticalStackLayout Padding="20" Spacing="18">
+            <Image Source="cabecera_ajustes_orm.png"
+                   HeightRequest="84"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Fill" />
+
+            <Border BackgroundColor="#FBF8F1"
+                    Stroke="#2C4A52"
+                    StrokeThickness="2"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="20"
+                    MaximumWidthRequest="760"
+                    HorizontalOptions="Fill">
+                <VerticalStackLayout Spacing="14">
+                    <Image Source="etiqueta_almacen.png"
+                           WidthRequest="68"
+                           HeightRequest="68"
+                           HorizontalOptions="Center" />
+
+                    <Label Text="LIMITE DE STOCK MINIMO"
+                           FontSize="17"
+                           FontAttributes="Bold"
+                           TextColor="#1F3541"
+                           HorizontalTextAlignment="Center" />
+
+                    <Label Text="Define a partir de cuantas unidades la aplicacion debe marcar un articulo en nivel critico. Este ajuste se guarda en Preferences."
+                           FontSize="13"
+                           TextColor="#4B5D63"
+                           HorizontalTextAlignment="Center" />
+
+                    <Border BackgroundColor="#FFFFFF"
+                            Stroke="#9BA8A6"
+                            StrokeThickness="1.5"
+                            StrokeShape="RoundRectangle 8"
+                            Padding="10,4">
+                        <Entry x:Name="EntryUmbral"
+                               Placeholder="Ejemplo: 5"
+                               Keyboard="Numeric"
+                               FontSize="20"
+                               HorizontalTextAlignment="Center"
+                               PlaceholderColor="#768488"
+                               TextColor="#1F3541"
+                               BackgroundColor="Transparent" />
+                    </Border>
+
+                    <Border BackgroundColor="#2E6B52"
+                            Stroke="#C59B5F"
+                            StrokeThickness="2"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="12,10">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnGuardarAjusteClicked" />
+                        </Border.GestureRecognizers>
+                        <HorizontalStackLayout Spacing="10"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center">
+                            <Image Source="ico_guardar.png"
+                                   WidthRequest="28"
+                                   HeightRequest="28" />
+                            <Label Text="GUARDAR UMBRAL"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   TextColor="#F5EFE2"
+                                   VerticalTextAlignment="Center" />
+                        </HorizontalStackLayout>
+                    </Border>
+
+                    <Label x:Name="LblEstadoGuardado"
+                           Text=""
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="#2E6B52"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

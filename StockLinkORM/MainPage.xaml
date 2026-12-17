@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:StockLinkORM.Models"
+             x:Class="StockLinkORM.MainPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F5EFE2">
+
+    <Grid>
+        <Image Source="fondo_libreta.png"
+               Aspect="AspectFill"
+               Opacity="0.94" />
+
+        <Grid RowDefinitions="Auto,Auto,Auto,*"
+              Padding="18,16,18,14"
+              RowSpacing="12">
+
+            <Image Grid.Row="0"
+                   Source="cabecera_orm.png"
+                   HeightRequest="82"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Fill" />
+
+            <Border Grid.Row="1"
+                    BackgroundColor="#1F3541"
+                    Stroke="#C59B5F"
+                    StrokeThickness="2"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="14,8">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Label Grid.Column="0"
+                           x:Name="LblResumenTotal"
+                           Text="Articulos registrados: 0"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="#F5EFE2"
+                           HorizontalTextAlignment="Start"
+                           VerticalTextAlignment="Center" />
+
+                    <Label Grid.Column="1"
+                           x:Name="LblUmbralActual"
+                           Text="Umbral minimo: 5 uds."
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="#DBBA80"
+                           HorizontalTextAlignment="End"
+                           VerticalTextAlignment="Center" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2"
+                    BackgroundColor="#FBF8F1"
+                    Stroke="#2C4A52"
+                    StrokeThickness="2"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="14">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="REGISTRAR NUEVO ARTICULO"
+                           FontSize="15"
+                           FontAttributes="Bold"
+                           TextColor="#1F3541"
+                           HorizontalTextAlignment="Center" />
+
+                    <Grid ColumnDefinitions="2*,*,*" ColumnSpacing="8">
+                        <Border Grid.Column="0"
+                                BackgroundColor="#FFFFFF"
+                                Stroke="#9BA8A6"
+                                StrokeThickness="1.5"
+                                StrokeShape="RoundRectangle 8"
+                                Padding="8,2">
+                            <Entry x:Name="EntryNombre"
+                                   Placeholder="Nombre del producto"
+                                   PlaceholderColor="#768488"
+                                   TextColor="#1F3541"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+
+                        <Border Grid.Column="1"
+                                BackgroundColor="#FFFFFF"
+                                Stroke="#9BA8A6"
+                                StrokeThickness="1.5"
+                                StrokeShape="RoundRectangle 8"
+                                Padding="8,2">
+                            <Entry x:Name="EntryPrecio"
+                                   Placeholder="Precio"
+                                   Keyboard="Numeric"
+                                   PlaceholderColor="#768488"
+                                   TextColor="#1F3541"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+
+                        <Border Grid.Column="2"
+                                BackgroundColor="#FFFFFF"
+                                Stroke="#9BA8A6"
+                                StrokeThickness="1.5"
+                                StrokeShape="RoundRectangle 8"
+                                Padding="8,2">
+                            <Entry x:Name="EntryStock"
+                                   Placeholder="Stock"
+                                   Keyboard="Numeric"
+                                   PlaceholderColor="#768488"
+                                   TextColor="#1F3541"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Border Grid.Column="0"
+                                BackgroundColor="#2E6B52"
+                                Stroke="#C59B5F"
+                                StrokeThickness="2"
+                                StrokeShape="RoundRectangle 10"
+                                Padding="10,8">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnGuardarProductoClicked" />
+                            </Border.GestureRecognizers>
+                            <HorizontalStackLayout Spacing="8"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center">
+                                <Image Source="ico_alta.png"
+                                       WidthRequest="28"
+                                       HeightRequest="28" />
+                                <Label Text="GUARDAR ARTICULO"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="#F5EFE2"
+                                       VerticalTextAlignment="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+
+                        <Border Grid.Column="1"
+                                BackgroundColor="#7D2E35"
+                                Stroke="#C59B5F"
+                                StrokeThickness="2"
+                                StrokeShape="RoundRectangle 10"
+                                Padding="10,8">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnComprobarStockClicked" />
+                            </Border.GestureRecognizers>
+                            <HorizontalStackLayout Spacing="8"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center">
+                                <Image Source="ico_alerta.png"
+                                       WidthRequest="28"
+                                       HeightRequest="28" />
+                                <Label Text="COMPROBAR STOCK"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="#F5EFE2"
+                                       VerticalTextAlignment="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <CollectionView Grid.Row="3"
+                            x:Name="ListaProductos"
+                            SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout VerticalOptions="Center"
+                                         HorizontalOptions="Center"
+                                         Spacing="10"
+                                         Padding="24">
+                        <Image Source="etiqueta_almacen.png"
+                               WidthRequest="76"
+                               HeightRequest="76"
+                               Opacity="0.8" />
+                        <Label Text="Todavia no hay articulos anotados en el libro de inventario"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="#1F3541"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Producto">
+                        <Border BackgroundColor="{Binding ColorTarjeta}"
+                                Stroke="{Binding ColorBorde}"
+                                StrokeThickness="2"
+                                StrokeShape="RoundRectangle 12"
+                                Margin="0,5"
+                                Padding="12">
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+                                <Image Grid.Column="0"
+                                       Source="etiqueta_almacen.png"
+                                       WidthRequest="48"
+                                       HeightRequest="48"
+                                       VerticalOptions="Center" />
+
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Spacing="2"
+                                                     VerticalOptions="Center">
+                                    <Label Text="{Binding Nombre}"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="#1F3541" />
+                                    <Label Text="{Binding PrecioTexto}"
+                                           FontSize="13"
+                                           TextColor="#4B5D63" />
+                                    <Label Text="{Binding StockTexto}"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#1F3541" />
+                                </VerticalStackLayout>
+
+                                <Image Grid.Column="2"
+                                       Source="{Binding EstadoImagen}"
+                                       WidthRequest="64"
+                                       HeightRequest="64"
+                                       Aspect="AspectFit"
+                                       VerticalOptions="Center" />
+
+                                <Button Grid.Column="3"
+                                        Text="Borrar"
+                                        FontSize="11"
+                                        Padding="10,4"
+                                        HeightRequest="32"
+                                        VerticalOptions="Center"
+                                        BackgroundColor="#1F3541"
+                                        TextColor="#F5EFE2"
+                                        CornerRadius="6"
+                                        Clicked="OnEliminarProductoClicked"
+                                        CommandParameter="{Binding .}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Color x:Key="Primary">#1F3541</Color>
+    <Color x:Key="Secondary">#C59B5F</Color>
+    <Color x:Key="Tertiary">#2E6B52</Color>
+    <Color x:Key="PaperBg">#F5EFE2</Color>
+    <Color x:Key="CardBg">#FBF8F1</Color>
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="Black">#142026</Color>
+
+</ResourceDictionary>
